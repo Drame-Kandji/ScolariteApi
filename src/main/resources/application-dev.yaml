@@ -1,0 +1,8 @@
+tests:
+  nbEtudiant: ${NB_ETUDIANTS:100}
+
+scolarite:
+  responsable:
+    prenom: Salif
+    nom: Sene
+    email: ssene@ept.edu.sn

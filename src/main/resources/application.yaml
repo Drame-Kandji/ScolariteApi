@@ -2,15 +2,35 @@ spring:
   application:
     name: ept-scolarite-api
   datasource:
-    url: jdbc:mysql://localhost:3306/milia_scolarite
-    username: root
-    password: passer123
+    url: jdbc:mysql://localhost:3306/${DB_NAME:milia_scolarite}
+    username: ${DB_USER:root}
+    password: Root@123
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
       ddl-auto: create
     show-sql: true
+  profiles:
+    active:
+      - ${SCOLARITE_RUN_ENV:dev}
+      - ${SCOLARITE_DB_ENV:mysql}
 server:
   port: 8090
 
 
+scolarite:
+  responsable:
+    prenom: Madame
+    nom: Diallo
+    email: mdiallo@ept.edu.sn
+
+logging:
+  level:
+    root: warn
+    sn:
+      edu:
+        ept: trace
+
+tests:
+  tauxHomme: ${TAUX_HOMME:45}
+  tauxSenegalais: ${TAUX_SENEGALAIS:97}
